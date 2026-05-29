@@ -58,4 +58,7 @@ create_dev_char_directory
 
 echo "driver ready" > /tmp/ready
 
+echo "starting nvidia-container-toolkit"
+exec nvidia-toolkit
+
 tail -f /dev/null
