@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -e
+set -ex
 
 if [ -f /tmp/ready ]
 then
@@ -55,6 +55,12 @@ echo "running nvidia vgpud"
 create_dev_char_directory
 /usr/bin/nvidia-vgpud
 /usr/bin/nvidia-vgpu-mgr
+
+echo "mount container / under /run/nvidia/driver"
+mkdir -p /run/nvidia/driver 
+mount --rbind / /run/nvidia/driver
+
+
 
 echo "driver ready" > /tmp/ready
 
